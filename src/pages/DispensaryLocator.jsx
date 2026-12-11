@@ -1,6 +1,6 @@
 // src/pages/DispensaryLocator.jsx
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import {
   GoogleMap,
   LoadScript,
@@ -428,7 +428,7 @@ export default function DispensaryLocator() {
           <div className="space-y-5">
             <AnimatePresence>
               {searched && disp.length === 0 && (
-                <motion.div
+                <Motion.div
                   key="none"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -441,11 +441,11 @@ export default function DispensaryLocator() {
                   <p className="mt-2 text-sm text-white/40">
                     Try another ZIP code, city, or state.
                   </p>
-                </motion.div>
+                </Motion.div>
               )}
 
               {disp.map((d) => (
-                <motion.article
+                <Motion.article
                   key={d.id}
                   layout
                   initial={{ opacity: 0, y: 14 }}
@@ -517,7 +517,7 @@ export default function DispensaryLocator() {
                       </div>
                     </div>
                   </div>
-                </motion.article>
+                </Motion.article>
               ))}
             </AnimatePresence>
           </div>

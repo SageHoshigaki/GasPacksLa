@@ -1,68 +1,26 @@
-const { createClient } = require("@supabase/supabase-js");
+import { createClient } from '@supabase/supabase-js';
+import { verifyWebhook } from '../lib/webhook.js';
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-exports.handler = async (event) => {
-  console.log("🟢 Webhook HIT");
-
-  if (event.httpMethod !== "POST") {
-    console.warn("🚫 Invalid method:", event.httpMethod);
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: "Method Not Allowed" }),
-    };
-  }
-
+export async function handler(event) {
+  const reply = (statusCode, body) => ({ statusCode, body: JSON.stringify(body) });
+  if (event.httpMethod !== 'POST') return reply(405, { error: 'Method not allowed' });
+  if (!process.env.CLERK_WEBHOOK_SIGNING_SECRET || !process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return reply(503, { error: 'Webhook is not configured' });
+  let payload;
+  try { payload = verifyWebhook(event, process.env.CLERK_WEBHOOK_SIGNING_SECRET); } catch { return reply(400, { error: 'Invalid webhook' }); }
+  if (!['user.created', 'user.updated'].includes(payload.type)) return reply(200, { ignored: true });
+  const user = payload.data;
+  const email = user?.email_addresses?.find(address => address.id === user.primary_email_address_id)?.email_address;
+  if (!user?.id || !email) return reply(400, { error: 'Missing user details' });
   try {
-    const payload = JSON.parse(event.body);
-    console.log("📦 Payload:", payload);
-
-    const user = payload.data;
-
-    if (!user) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: "Missing user object" }),
-      };
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+    // A replayed creation event must not reset an approved user's status.
+    if (payload.type === 'user.created') {
+      const { error } = await supabase.from('users').upsert({ id: user.id, email, full_name: `${user.first_name || ''} ${user.last_name || ''}`.trim(), status: 'pending' }, { onConflict: 'id', ignoreDuplicates: true });
+      if (error) throw error;
+    } else {
+      const { error } = await supabase.from('users').update({ email, full_name: `${user.first_name || ''} ${user.last_name || ''}`.trim() }).eq('id', user.id);
+      if (error) throw error;
     }
-
-    const id = user.id;
-    const email = user.email_addresses?.[0]?.email_address || "";
-    const full_name = `${user.first_name || ""} ${user.last_name || ""}`.trim();
-    const status = "pending";
-
-    if (!id || !email) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: "Missing required fields" }),
-      };
-    }
-
-    const { error } = await supabase
-      .from("users")
-      .upsert({ id, email, full_name, status }, { onConflict: "id" });
-
-    if (error) {
-      console.error("❌ Supabase error:", error);
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: error.message }),
-      };
-    }
-
-    console.log("✅ Synced user:", email);
-    return {
-      statusCode: 200,
-      body: JSON.stringify({ success: true }),
-    };
-  } catch (err) {
-    console.error("🔥 Runtime error:", err);
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "Internal server error" }),
-    };
-  }
-};
+    return reply(200, { success: true });
+  } catch { return reply(500, { error: 'Unable to sync user' }); }
+}

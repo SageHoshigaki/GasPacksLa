@@ -8,7 +8,7 @@ import {
   faCogs,
   faSyncAlt,
 } from "@fortawesome/free-solid-svg-icons";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { syncDispensariesOnce } from "../utils/syncOnce"; // ✅ make sure this exists
 
 
@@ -62,7 +62,7 @@ const AdminUserPanel = () => {
     >
       <div className="card-grid">
         {cardData.map((card, idx) => (
-          <motion.div
+          <Motion.div
             key={idx}
             className="admin-card"
             initial={{ opacity: 0, y: 20 }}
@@ -89,7 +89,7 @@ const AdminUserPanel = () => {
             <p className="has-text-white is-size-7 has-text-centered px-2">
               {card.description}
             </p>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
     </section>

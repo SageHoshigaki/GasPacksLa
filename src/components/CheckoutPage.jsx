@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useCart } from "../context/CartContext";
 
 export default function CheckoutPage() {
-  const { cart, subtotal, totalItems } = useCart();
+  const { cart, subtotal } = useCart();
   const [discountCode, setDiscountCode] = useState("");
   const [error, setError] = useState("");
 

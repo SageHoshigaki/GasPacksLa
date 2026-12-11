@@ -176,7 +176,7 @@ export default function CheckoutPage() {
 
       let invoiceUrl = null;
       if (typeof payload === "string") {
-        try { invoiceUrl = JSON.parse(payload)?.invoice_url || null; } catch {}
+        try { invoiceUrl = JSON.parse(payload)?.invoice_url || null; } catch { /* Invalid response is handled by the missing URL check below. */ }
       } else {
         invoiceUrl = payload?.invoice_url || null;
       }

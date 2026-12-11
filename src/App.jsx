@@ -4,7 +4,6 @@ import {
   Routes,
   Route,
   useLocation,
-  useNavigate,
 } from "react-router-dom";
 import { SignedIn, SignedOut, RedirectToSignIn } from "@clerk/clerk-react";
 
@@ -50,15 +49,14 @@ function Protected({ children }) {
 /* ── Animated route wrapper ─────── */
 function AnimatedRoutes() {
   const location = useLocation();
-  const navigate = useNavigate();
   const [showFx, setShowFx] = useState(false);
-  const [path, setPath] = useState(location.pathname);
+  const [path, setPath] = useState(location);
 
   useEffect(() => {
-    if (location.pathname !== path) {
+    if (location.pathname !== path.pathname) {
       setShowFx(true);
       const id = setTimeout(() => {
-        setPath(location.pathname);
+        setPath(location);
         setShowFx(false);
       }, 1600);
       return () => clearTimeout(id);
@@ -68,8 +66,9 @@ function AnimatedRoutes() {
   return (
     <>
       {showFx && <PageTransition />}
-      <Routes location={{ pathname: path }}>
+      <Routes location={location.pathname === path.pathname ? location : path}>
         <Route path="/" element={<Home />} />
+        <Route path="/gaspacks" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/locator" element={<Locator />} />

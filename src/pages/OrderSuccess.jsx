@@ -35,10 +35,9 @@ export default function OrderSuccess() {
           </svg>
         </div>
 
-        <h1 className="text-3xl font-bold">Order Confirmed</h1>
+        <h1 className="text-3xl font-bold">Payment Status</h1>
         <p className="text-white/50 text-sm leading-relaxed max-w-sm mx-auto">
-          Your payment has been received. You'll get a confirmation email shortly with your order details
-          {order?.fulfillment_type === "pickup" ? " and pickup instructions" : " and tracking information"}.
+          Your return from the payment provider does not confirm payment. Check your account for the latest order status.
         </p>
 
         {order && (
@@ -60,7 +59,7 @@ export default function OrderSuccess() {
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-white/40">Confirmation sent to</span>
+              <span className="text-white/40">Order email</span>
               <span className="text-white/70">{order.email}</span>
             </div>
           </div>

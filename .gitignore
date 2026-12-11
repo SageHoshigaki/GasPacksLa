@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local credentials (existing tracked .env requires separate review)
+.env
+.env.*
+!.env.example

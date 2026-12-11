@@ -1,4 +1,5 @@
 // netlify/functions/add-dispensaries.js (ESM)
+import { verifySession } from "../lib/auth.js";
 import { createClient } from "@supabase/supabase-js";
 
 const corsHeaders = {
@@ -6,12 +7,6 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY,
-  { auth: { persistSession: false } }
-);
 
 export async function handler(event) {
   // Preflight
@@ -27,7 +22,14 @@ export async function handler(event) {
     };
   }
 
+  let session;
+  try { session = verifySession(event); } catch {
+    return { statusCode: 401, body: JSON.stringify({ error: "Unauthorized" }) };
+  }
+  const admins = (process.env.ADMIN_CLERK_USER_IDS || '').split(',').map(id => id.trim()).filter(Boolean);
+  if (!admins.includes(session.sub)) return { statusCode: 403, body: JSON.stringify({ error: "Forbidden" }) };
   try {
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
     if (!event.body) {
       return {
         statusCode: 400,
@@ -53,7 +55,7 @@ export async function handler(event) {
       return {
         statusCode: 500,
         headers: corsHeaders,
-        body: JSON.stringify({ error: error.message }),
+        body: JSON.stringify({ error: "Unable to save dispensaries" }),
       };
     }
 

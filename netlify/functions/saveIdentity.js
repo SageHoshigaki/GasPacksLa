@@ -1,12 +1,7 @@
-const { createClient } = require("@supabase/supabase-js");
-const jwt = require("jsonwebtoken");
+import { createClient } from "@supabase/supabase-js";
+import { verifySession } from "../lib/auth.js";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-exports.handler = async (event) => {
+export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return {
       statusCode: 405,
@@ -14,14 +9,16 @@ exports.handler = async (event) => {
     };
   }
 
+  let session;
+  try { session = verifySession(event); } catch {
+    return { statusCode: 401, body: JSON.stringify({ error: "Unauthorized" }) };
+  }
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return { statusCode: 503, body: JSON.stringify({ error: "Identity service is unavailable" }) };
+  }
   try {
-    const authHeader = event.headers.authorization;
-    if (!authHeader) throw new Error("Missing Clerk token");
-
-    const token = authHeader.replace("Bearer ", "");
-    const decoded = jwt.decode(token);
-    const userId = decoded.sub;
-
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+    const userId = session.sub;
     const {
       dobYear,
       dobMonth,
@@ -50,11 +47,11 @@ exports.handler = async (event) => {
       statusCode: 200,
       body: JSON.stringify({ message: "Data saved successfully" }),
     };
-  } catch (error) {
-    console.error("Error saving identity:", error);
+  } catch {
+    console.error("Identity save failed");
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: error.message }),
+      body: JSON.stringify({ error: "Unable to save identity" }),
     };
   }
 };

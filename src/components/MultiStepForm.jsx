@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../css/Multiform.css";
 import "animate.css/animate.min.css";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const MultiStepForm = () => {
   const [showPreload, setShowPreload] = useState(true);
@@ -82,12 +82,12 @@ const MultiStepForm = () => {
   const renderPreload = () => (
     <div className="has-background-black has-text-white" style={{ height: "100vh", width: "100vw", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", padding: "2rem", textAlign: "center" }}>
       <h1 className="title is-3 has-text-white animate__animated animate__fadeInDown animate__faster">Welcome</h1>
-      <motion.p className="subtitle is-5 has-text-white" style={{ maxWidth: "600px", marginBottom: "2rem", display: "flex", flexWrap: "wrap" }} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }}>
+      <Motion.p className="subtitle is-5 has-text-white" style={{ maxWidth: "600px", marginBottom: "2rem", display: "flex", flexWrap: "wrap" }} initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.1 } } }}>
         {preloadText.map((word, index) => (
-          <motion.span key={index} variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } } }} style={{ marginRight: "6px", display: "inline-block" }}>{word}</motion.span>
+          <Motion.span key={index} variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } } }} style={{ marginRight: "6px", display: "inline-block" }}>{word}</Motion.span>
         ))}
-      </motion.p>
-      <motion.button className="button is-light is-medium" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: preloadText.length * 0.1 + 0.5, duration: 1 }} onClick={() => setShowPreload(false)}>Continue →</motion.button>
+      </Motion.p>
+      <Motion.button className="button is-light is-medium" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: preloadText.length * 0.1 + 0.5, duration: 1 }} onClick={() => setShowPreload(false)}>Continue →</Motion.button>
     </div>
   );
 

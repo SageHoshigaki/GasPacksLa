@@ -1,7 +1,7 @@
 // src/components/bag/CartDrawer.jsx
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { useCartUI } from "../../context/CartUIContext";
 import { useCart } from "../../context/CartContext";
 
@@ -51,7 +51,7 @@ export default function CartDrawer() {
       {isCartOpen && (
         <>
           {/* Overlay */}
-          <motion.div
+          <Motion.div
             className="fixed inset-0 bg-black/40 z-[998]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -60,7 +60,7 @@ export default function CartDrawer() {
           />
 
           {/* Drawer (grid: header | scroll | footer) */}
-          <motion.aside
+          <Motion.aside
             role="dialog"
             aria-label="Shopping Cart"
             className="
@@ -209,7 +209,7 @@ export default function CartDrawer() {
                 Continue Shopping
               </button>
             </div>
-          </motion.aside>
+          </Motion.aside>
         </>
       )}
     </AnimatePresence>

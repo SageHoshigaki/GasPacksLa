@@ -11,34 +11,15 @@ export default function IDUploadPage() {
 
   const handleFileChange = (e) => {
     const uploadedFile = e.target.files[0];
+    if (!uploadedFile) return;
+    if (preview) URL.revokeObjectURL(preview);
     setFile(uploadedFile);
     setPreview(URL.createObjectURL(uploadedFile));
     setParsedData(null); // Reset parsed data when new file is selected
   };
 
-  const parseIDImage = async (imageFile) => {
-    try {
-      const formData = new FormData();
-      formData.append('image', imageFile);
-
-      const response = await fetch('https://api.checkr.com/v1/documents/parse', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.REACT_APP_CHECKR_API_KEY}`,
-        },
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to parse ID');
-      }
-
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      console.error('Error parsing ID:', error);
-      throw error;
-    }
+  const parseIDImage = async () => {
+    throw new Error('ID processing is unavailable until a secure server integration is configured.');
   };
 
   const handleUpload = async () => {

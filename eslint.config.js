@@ -26,4 +26,12 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    files: ['netlify/**/*.js', 'tests/**/*.js', 'vite.config.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['src/context/*.jsx'],
+    rules: { 'react-refresh/only-export-components': ['error', { allowExportNames: ['useCart', 'useCartUI'] }] },
+  },
 ])
