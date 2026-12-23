@@ -73,6 +73,7 @@ body.index-page {
   margin: 2.5vw 0 1.8vw;
 }
 .night h1 em,
+.after-dark .ph-copy em,
 .index-page .brand-footer .footer-word {
   color: #eee;
   background: linear-gradient(
@@ -172,16 +173,16 @@ body.index-page {
   border: 1px solid #ffffff30;
 }
 .index-page .retailer-band {
-  background: linear-gradient(#080706, #11100e 70%, #0b0b0b);
-  color: #f3ede6;
+  background: linear-gradient(#050505, #0b0b0b);
+  color: #fafafa;
 }
 .index-page .retailer-band .eyebrow {
-  color: #edbc89;
+  color: #c5c6c8;
 }
 .index-page .retailer-band .button {
-  background: #f2eee8;
+  background: #eee;
   color: #141414;
-  border: 1px solid #f2eee8;
+  border: 1px solid #eee;
 }
 .index-page .retailer-band .outline {
   background: transparent;
@@ -189,9 +190,9 @@ body.index-page {
   border-color: #ffffff65;
 }
 .index-page .retailer-band .button:hover {
-  background: #edbc89;
+  background: #c5c6c8;
   color: #111;
-  border-color: #edbc89;
+  border-color: #c5c6c8;
 }
 @media (prefers-reduced-motion: no-preference) {
   .night h1 em {
@@ -277,6 +278,7 @@ body.index-page {
 }
 @media (forced-colors: active) {
   .night h1 em,
+  .after-dark .ph-copy em,
   .index-page .brand-footer .footer-word {
     -webkit-text-fill-color: currentColor;
   }
@@ -640,5 +642,114 @@ body.index-page {
     bottom: 0;
     transform: scaleY(1.6);
     transform-origin: bottom;
+  }
+}
+
+/* Alternating silver and black campaign spreads. */
+.closing {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 50vw;
+  overflow: hidden;
+  background: #050505;
+  --tone: #dedede;
+}
+.closing img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.closing .ph-copy {
+  padding: 4vw 0;
+  margin-left: 5%;
+  width: 37%;
+}
+.closing .ph-copy h2 {
+  font-size: 6.8vw;
+}
+.closing .ph-copy em {
+  display: inline-block;
+  line-height: 1.12;
+}
+.weekender {
+  background: #eaeaea;
+  color: #0b0b0b;
+  --tone: #343434;
+}
+.weekender .ph-copy {
+  margin-left: 61%;
+}
+.weekender .ph-copy p:not(.eyebrow) {
+  color: #313131;
+  max-width: 29ch;
+}
+.weekender .ph-copy a {
+  background: #0b0b0b;
+  color: white;
+}
+.weekender .ph-copy a:hover {
+  background: #333;
+}
+.weekender a:focus-visible {
+  outline-color: black;
+}
+.after-dark img {
+  mask-image: linear-gradient(black 84%, transparent);
+}
+.after-dark .ph-copy a {
+  background: linear-gradient(115deg, #ccc, white, #c7c8cb);
+}
+.after-dark .ph-copy a:hover {
+  filter: brightness(1.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .closing .ph-copy a span {
+    transition: transform 0.25s;
+  }
+  .closing .ph-copy a:hover span {
+    transform: translate(3px, -3px);
+  }
+  @supports (animation-timeline: view()) {
+    .closing .ph-copy {
+      animation: enter-spread linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes enter-spread {
+      from {
+        opacity: 0.35;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+@media (max-width: 760px) {
+  .closing img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.23;
+    object-position: 0% center;
+    mask-image: linear-gradient(black 87%, transparent);
+  }
+  .after-dark img {
+    object-position: 100% center;
+  }
+  .closing .ph-copy {
+    width: auto;
+    margin: 0;
+    padding: 26px 6% 46px;
+  }
+  .closing .ph-copy h2 {
+    font-size: 13vw;
+  }
+  .closing .ph-copy p:not(.eyebrow) {
+    max-width: 36ch;
   }
 }

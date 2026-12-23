@@ -19,44 +19,15 @@ import { createClient } from "@supabase/supabase-js";
 import { filterStrains, collection, mergeCatalog } from "./catalog.js";
 
 function Header() {
-  const [open, setOpen] = useState(false);
   const location = useLocation();
   useEffect(() => {
-    setOpen(false);
     window.scrollTo(0, 0);
     document.title =
       location.pathname === "/strains"
         ? "Browse Strains — Pack Haus"
         : "Retailer Access — Pack Haus";
   }, [location.pathname]);
-  return (
-    <header className="haus-header">
-      <a className="haus-logo" href="/pack-haus/index.html">
-        PACK HAUS<span>INDEPENDENT BY NATURE</span>
-      </a>
-      <button
-        className="haus-menu"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-controls="haus-nav"
-      >
-        {open ? "Close" : "Menu"}
-      </button>
-      <nav
-        id="haus-nav"
-        className={open ? "is-open" : ""}
-        aria-label="Main navigation"
-      >
-        <a href="/pack-haus/index.html#brands">The brands</a>
-        <a href="/pack-haus/apparel.html">Shop</a>
-        <Link to="/strains">Browse strains</Link>
-        <Link to="/retailers">Retailers</Link>
-        <Link className="nav-account" to="/retailers/sign-in">
-          Sign in
-        </Link>
-      </nav>
-    </header>
-  );
+  return <pack-haus-nav route={location.pathname} />;
 }
 function Footer() {
   return (

@@ -13,7 +13,7 @@ const pieces = [
     "Black pullover with patterned sleeves, a kangaroo pocket and a small chest monogram.",
   ],
   [
-    "Trapper Ski Mask",
+    "Trapper Balaclava",
     "Accessories",
     "674 202 151 275",
     "Ribbed black knit with three openings and the PH mark front and center.",

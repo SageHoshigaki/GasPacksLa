@@ -1,7 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151515"><meta name="description" content="Explore Pack Haus × Trapper, meet the brands and browse the Pack Haus strain collection."><title>Pack Haus — Flower, Apparel & Culture</title><link rel="stylesheet" href="brands.css"><link rel="stylesheet" href="identity.css"><link rel="stylesheet" href="campaign.css"><link rel="stylesheet" href="home.css"></head>
-<body class="haus refined index-page"><header class="brand-header"><a class="small-logo" href="index.html">PACK HAUS <span>A HOUSE OF INDEPENDENT BRANDS</span></a><nav class="brand-nav" aria-label="Main navigation"><a href="apparel.html">Shop</a><a class="desktop-link" href="/strains">Browse strains</a><a href="/retailers/sign-in">Sign in</a><button data-open-menu aria-haspopup="dialog" aria-expanded="false" aria-controls="brand-menu">Menu +</button></nav></header><nav class="labels" aria-label="Our brands"><a href="index.html" aria-current="page">Pack Haus</a><a href="laf.html">LAF</a><a href="members-only.html">Members Only</a><a href="/gaspacks">GasPacks</a></nav>
-<div class="sticky-brand" aria-hidden="true" inert><a href="#">PACK HAUS</a><a href="/retailers">Retailer access</a></div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151515"><meta name="description" content="Explore Pack Haus × Trapper, meet the brands and browse the Pack Haus strain collection."><title>Pack Haus — Flower, Apparel & Culture</title><link rel="stylesheet" href="brands.css"><link rel="stylesheet" href="identity.css"><link rel="stylesheet" href="campaign.css"><link rel="stylesheet" href="home.css"><script defer src="brands.js"></script></head>
+<body class="haus refined index-page"><pack-haus-nav></pack-haus-nav>
 <main>
 <section class="brand-hero night">
   <div class="night-copy">
@@ -14,8 +13,8 @@
     </div>
   </div>
   <div class="night-photo">
-    <img src="assets/haus-night.jpg" width="1774" height="887" fetchpriority="high" alt="Model in a Pack Haus ski mask and monogram hoodie with the striped Weekender duffle">
-    <a class="look-point" style="--x:79%;--y:14%" href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=2#pieces" aria-label="View Trapper Ski Mask"><span>Trapper Ski Mask ↗</span></a><a class="look-point" style="--x:86%;--y:41%" href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=1#pieces" aria-label="View Signature Hoodie"><span>Signature Hoodie ↗</span></a><a class="look-point" style="--x:73%;--y:86%" href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=3#pieces" aria-label="View Weekender Duffle"><span>Weekender Duffle ↗</span></a>
+    <img src="assets/haus-night.jpg" width="1774" height="887" fetchpriority="high" alt="Model in a Pack Haus balaclava and monogram hoodie with the striped Weekender duffle">
+    <a class="look-point" style="--x:79%;--y:14%" href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=2#pieces" aria-label="View Trapper Balaclava"><span>Trapper Balaclava ↗</span></a><a class="look-point" style="--x:86%;--y:41%" href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=1#pieces" aria-label="View Signature Hoodie"><span>Signature Hoodie ↗</span></a><a class="look-point" style="--x:73%;--y:86%" href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=3#pieces" aria-label="View Weekender Duffle"><span>Weekender Duffle ↗</span></a>
   </div>
 </section>
 <section id="brands" class="directory">
@@ -68,6 +67,23 @@
   </div>
 </section>
 <script defer src="edits.js"></script>
+<section class="closing weekender" id="weekender" aria-labelledby="weekender-title">
+  <img src="assets/haus-weekender.jpg" alt="A hand lifting the black Weekender duffle with silver stripes and a PH tag" width="1774" height="887" loading="lazy">
+  <div class="ph-copy">
+    <p class="eyebrow">03 / The Weekender</p>
+    <h2 id="weekender-title">Pack up.<br><em>Move out.</em></h2>
+    <p>Two silver stripes. A black leather tag. The Haus pattern from end to end.</p>
+    <a href="apparel.html?collection=Pack%20Haus%20%C3%97%20Trapper&amp;item=3#pieces">View the Weekender <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="closing after-dark" id="after-dark" aria-labelledby="city-title">
+  <img src="assets/haus-after-dark.jpg" alt="A model carrying the Weekender beside a vintage coupe overlooking downtown Los Angeles at night" width="1774" height="887" loading="lazy">
+  <div class="ph-copy">
+    <p class="eyebrow">04 / Pack Haus in the city</p>
+    <h2 id="city-title">Los Angeles.<br><em>After dark.</em></h2>
+    <a href="/locator">Find a store <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
 <section class="retailer-band" id="retailers"><div><p class="eyebrow">FOR THE RETAILERS</p><h2>A place<br />in the Haus.</h2><p>Get to know our brands and introduce your business. Your retailer account is where the conversation starts.</p></div><div class="account-actions"><a class="button" href="/retailers/sign-up">Create a retailer account</a><a class="button outline" href="/retailers/sign-in">Already part of the Haus? Sign in</a></div></section></main>
 <footer class="brand-footer"><div class="footer-word">PACK HAUS</div><div class="footer-links"><a href="index.html">PART OF PACK HAUS</a><a href="/strains">BROWSE STRAINS</a><a href="/retailers/sign-in">RETAILER SIGN IN</a><span>© 2026 PACK HAUS</span></div></footer>
-<dialog class="brand-menu-dialog" id="brand-menu" aria-label="Site menu"><div class="menu-top"><span class="eyebrow">THE PACK HAUS FAMILY</span><form method="dialog"><button>Close ×</button></form></div><nav class="menu-links" aria-label="Explore Pack Haus"><a href="index.html">The Haus</a><a href="laf.html">LAF</a><a href="members-only.html">Members Only</a><a href="apparel.html">Shop</a><a href="/strains">Browse strains</a><a href="/retailers">Retailers</a></nav><div class="menu-bottom"><a href="/retailers/sign-in">Sign in</a><a href="/retailers/sign-up">Create an account</a><a href="/gaspacks">Visit GasPacks</a></div></dialog><script src="brands.js" defer></script></body></html>
+</body></html>
