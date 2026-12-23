@@ -293,7 +293,7 @@ body.index-page {
   grid-template-columns: 1fr 1fr;
   background: #030303;
   color: #fff;
-  --tone: #ffad65;
+  --tone: #56adff;
 }
 .ph-visual {
   position: relative;
@@ -364,7 +364,7 @@ body.index-page {
   max-width: min(36vw, 41ch);
   line-height: 1.65;
   margin-bottom: 2vw;
-  color: #e3dfdc;
+  color: #e0e5ec;
 }
 .ph-copy > a {
   display: inline-flex;
@@ -425,9 +425,9 @@ body.index-page {
 }
 .uniform {
   background:
-    radial-gradient(ellipse at 46% 52%, #28190e 0%, transparent 64%),
-    linear-gradient(#030303, #0e0b08 52%, #080706);
-  --tone: #edbc89;
+    radial-gradient(ellipse at 46% 52%, #0b223f 0%, transparent 64%),
+    linear-gradient(#030303, #060d17 52%, #050608);
+  --tone: #85c4ff;
 }
 .uniform .ph-visual {
   align-self: center;
@@ -479,7 +479,7 @@ body.index-page {
   content: "";
   width: clamp(58px, 6vw, 110px);
   aspect-ratio: 1.38;
-  background: url(assets/haus-uniform.jpg) center 20% / cover;
+  background: url(assets/haus-blue-uniform.jpg) center 20% / cover;
   opacity: 0.65;
 }
 .uniform .ph-switch button:nth-child(2)::before {
@@ -511,8 +511,8 @@ body.index-page {
   width: 2px;
   height: 3px;
   border-radius: 50%;
-  background: #ffdc83;
-  box-shadow: 0 0 5px 1px #ff6500;
+  background: #cdf2ff;
+  box-shadow: 0 0 5px 1px #329dff;
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -534,7 +534,7 @@ body.index-page {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 70% 22%, #ff60002e, transparent 44%);
+    background: radial-gradient(ellipse at 70% 22%, #198bff38, transparent 44%);
     mix-blend-mode: screen;
     animation: glow 2.8s ease-in-out infinite alternate;
   }
@@ -751,5 +751,44 @@ body.index-page {
   }
   .closing .ph-copy p:not(.eyebrow) {
     max-width: 36ch;
+  }
+}
+
+/* Keep each label monochrome until its link is activated. */
+.index-page .directory a {
+  filter: grayscale(1);
+  transition:
+    filter 220ms ease-out,
+    border-color 220ms ease-out;
+}
+.index-page .directory .stage {
+  --brand-color: #c0ff00;
+}
+.index-page .directory .club {
+  --brand-color: #dbb4ff;
+}
+.index-page .directory .fuel {
+  --brand-color: #ffad51;
+}
+.index-page .directory .fuel::before {
+  background: #09090d var(--photo) center 36% / 108% auto no-repeat;
+}
+.index-page .directory a strong {
+  color: white;
+  transition: color 220ms ease-out;
+}
+.index-page .directory a:is(.revealed, :active) {
+  filter: grayscale(0);
+  border-color: var(--brand-color);
+}
+.index-page .directory a:is(.revealed, :active) strong {
+  color: var(--brand-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .index-page .directory a,
+  .index-page .directory a strong,
+  .index-page .directory a::before {
+    transition: none;
+    transform: none;
   }
 }

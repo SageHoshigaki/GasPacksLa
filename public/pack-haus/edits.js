@@ -75,3 +75,38 @@ for (const section of document.querySelectorAll(".ph-edit")) {
     }).observe(stage);
   }
 }
+
+// Give the selected brand a brief color reveal without requiring a second tap.
+const directory = document.querySelector("#brands");
+if (directory) {
+  let pending;
+  function resetReveal() {
+    clearTimeout(pending);
+    directory.querySelector(".revealed")?.classList.remove("revealed");
+  }
+  directory.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      link.target ||
+      link.hasAttribute("download")
+    )
+      return;
+
+    resetReveal();
+    link.classList.add("revealed");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    event.preventDefault();
+    pending = setTimeout(() => location.assign(link.href), 420);
+  });
+  window.addEventListener("pagehide", resetReveal);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) resetReveal();
+  });
+}
