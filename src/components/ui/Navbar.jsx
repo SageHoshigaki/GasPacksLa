@@ -1,10 +1,25 @@
 // src/components/ui/Navbar.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 import { useCartUI } from "../../context/CartUIContext";
 import { useCart } from "../../context/CartContext";
+
+import "./BrandMenu.css";
+
+function BrandLinks() {
+  return (
+    <div className="gp-brand-links">
+      <a href="/pack-haus/index.html">Pack Haus</a>
+      <a href="/pack-haus/laf.html">LAF</a>
+      <a href="/pack-haus/members-only.html">Members Only</a>
+      <a href="/gaspacks">GasPacks</a>
+      <a href="/pack-haus/apparel.html">Apparel Shop ↗</a>
+      <a href="/strains">Browse strains ↗</a>
+    </div>
+  );
+}
 
 export default function Navbar() {
   const { toggleCart } = useCartUI();
@@ -12,6 +27,29 @@ export default function Navbar() {
   const { pathname } = useLocation();
 
   const isLanding = pathname === "/";
+
+  const brands = useRef(null);
+  useEffect(() => {
+    function dismiss(event) {
+      if (!brands.current?.contains(event.target)) brands.current.open = false;
+    }
+    function escape(event) {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      if (brands.current.open) {
+        brands.current.open = false;
+        brands.current.querySelector("summary").focus();
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -32,7 +70,7 @@ export default function Navbar() {
 
   const navItems = [
     { label: "Shop", to: "/shop", number: "01" },
-    { label: "Gallery", to: "/", number: "02", end: true },
+    { label: "Gallery", to: "/gaspacks", number: "02", end: true },
     { label: "Stores", to: "/locator", number: "03" },
     { label: "Account", to: "/account", number: "04" },
   ];
@@ -48,9 +86,7 @@ export default function Navbar() {
 
   const NAV_H = "h-24";
 
-  const LOGO_H = isLanding
-    ? "h-28 sm:h-32 md:h-36"
-    : "h-20 sm:h-24 md:h-28";
+  const LOGO_H = isLanding ? "h-28 sm:h-32 md:h-36" : "h-20 sm:h-24 md:h-28";
 
   const shellCls = [
     "fixed left-0 right-0 top-0 z-50 text-white transition-all duration-300",
@@ -63,16 +99,24 @@ export default function Navbar() {
     <>
       <nav className={shellCls} role="navigation" aria-label="Main">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className={`relative flex ${NAV_H} items-center justify-between`}>
+          <div
+            className={`relative flex ${NAV_H} items-center justify-between`}
+          >
             {/* Desktop Left Links */}
             <div className="hidden items-center gap-7 md:flex">
               <NavLink to="/shop" className={linkCls}>
                 Shop
               </NavLink>
 
-              <NavLink to="/" end className={linkCls}>
+              <NavLink to="/gaspacks" end className={linkCls}>
                 Gallery
               </NavLink>
+              <details ref={brands} className="gp-brands">
+                <summary className={linkCls({ isActive: false })}>
+                  Brands
+                </summary>
+                <BrandLinks />
+              </details>
             </div>
 
             {/* Mobile Hamburger */}
@@ -103,7 +147,7 @@ export default function Navbar() {
             {/* Center Logo */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
               <Link
-                to="/"
+                to="/gaspacks"
                 aria-label="GasPacks Home"
                 className="pointer-events-auto block"
                 onClick={closeMobile}
@@ -169,7 +213,7 @@ export default function Navbar() {
 
       {/* PREMIUM MOBILE MENU */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-[999999] overflow-hidden bg-black text-white md:hidden">
+        <div className="fixed inset-0 z-[999999] gp-mobile-panel bg-black text-white md:hidden">
           {/* Background atmosphere */}
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute left-1/2 top-[-120px] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-white/[0.06] blur-[120px]" />
@@ -192,7 +236,11 @@ export default function Navbar() {
                 </span>
               </button>
 
-              <Link to="/" onClick={closeMobile} aria-label="GasPacks Home">
+              <Link
+                to="/gaspacks"
+                onClick={closeMobile}
+                aria-label="GasPacks Home"
+              >
                 <img
                   src="/images/product/gaspacksani.png"
                   alt="GasPacks Logo"
@@ -220,16 +268,13 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Mobile Brand Intro */}
-            <div className="mt-10 border-b border-white/10 pb-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.42em] text-white/30">
-                GasPacks Menu
-              </p>
-
-              <h2 className="mt-4 max-w-sm text-[clamp(2.7rem,13vw,4.8rem)] font-semibold leading-[0.84] tracking-[-0.09em] text-white">
-                Premium access.
-              </h2>
-            </div>
+            <section
+              aria-label="Explore Pack Haus"
+              className="gp-mobile-brands"
+            >
+              <h2>Explore the brands</h2>
+              <BrandLinks />
+            </section>
 
             {/* Editorial Mobile Nav */}
             <div className="flex flex-1 flex-col justify-center py-8">

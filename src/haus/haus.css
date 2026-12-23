@@ -7,3 +7,13 @@
 .haus-app{--paper:#f1ede5;--ink:#29251f}.haus-logo{font-family:Georgia,serif;font-weight:400;letter-spacing:.03em}.haus-app em{color:#766452}.haus-app .haus-button{color:#fff}.retailer-photo{filter:none}.haus-app .catalog-heading{background:#e5ded2}.haus-app .auth-editorial{background:#27241f}.haus-app .auth-editorial em{color:#dbd0bd}
 
 .haus-app .haus-footer>a{color:#e9e1d4;font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}
+
+.strain-image:has(.flower-art) { background: #000; }
+.flower-art {
+  width: 82%;
+  aspect-ratio: 1;
+  background: url('/pack-haus/assets/flower-grid.png') no-repeat;
+  background-size: 500% 500%;
+}
+.flower-art + .strain-type { color: white; background: black; padding: 2px 6px; }
+.haus-app .catalog-heading h1 { font-size: clamp(30px, 7.6vw, 122px); }

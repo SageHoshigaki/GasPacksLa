@@ -1,0 +1,78 @@
+.gp-brands {
+  position: relative;
+}
+.gp-brands summary {
+  cursor: pointer;
+  list-style: none;
+}
+.gp-brands summary::-webkit-details-marker {
+  display: none;
+}
+.gp-brands summary::before {
+  content: "+";
+  float: right;
+  margin-left: 6px;
+}
+.gp-brands[open] summary::before {
+  content: "−";
+}
+.gp-brand-links {
+  display: grid;
+  color: white;
+  font:
+    500 13px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.gp-brands .gp-brand-links {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: -16px;
+  width: 224px;
+  border: 1px solid #ffffff36;
+  background: #0c0c0c;
+  box-shadow: 0 12px 36px #0006;
+  padding: 6px;
+  z-index: 30;
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+}
+.gp-brand-links a {
+  padding: 13px 12px;
+}
+.gp-brand-links a:nth-child(n + 5) {
+  border-top: 1px solid #ffffff30;
+  color: #ddd;
+}
+.gp-brand-links a:hover,
+.gp-brand-links a:focus-visible {
+  background: #fff;
+  color: #111;
+}
+.gp-mobile-panel {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.gp-mobile-brands h2 {
+  font: 11px monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #bbb;
+  margin: 16px 0;
+}
+.gp-mobile-brands .gp-brand-links {
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.gp-mobile-brands a {
+  background: #181818;
+}
+@media (min-width: 768px) and (max-width: 990px) {
+  nav[aria-label="Main"] .gp-brands summary {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  nav[aria-label="Main"] div:has(> .gp-brands) {
+    gap: 12px;
+  }
+}

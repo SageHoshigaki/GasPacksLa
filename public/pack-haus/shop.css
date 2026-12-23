@@ -1,0 +1,208 @@
+.apparel-page {
+  --accent: #ddd;
+  background: #fafafa;
+}
+.drop,
+.details {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  align-items: center;
+  background: #0a0909;
+  color: white;
+}
+.drop > div {
+  padding: 10% 5% 10% 11%;
+}
+.drop img {
+  height: auto;
+}
+.drop p,
+.details p,
+#items small {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.drop h1 {
+  font:
+    normal 6.2vw/0.99 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 3vw 0 2vw;
+}
+.drop i {
+  color: #c7c5c2;
+}
+.drop h2 {
+  font: normal clamp(16px, 1.55vw, 32px) Arial;
+  margin-bottom: 3vw;
+}
+.drop a {
+  font-size: 14px;
+  border-bottom: 1px solid;
+  padding-bottom: 5px;
+}
+#pieces {
+  padding: 5% 4%;
+}
+.shop-bar,
+#filters,
+#items span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.shop-bar h2,
+.details h2 {
+  font: normal clamp(32px, 4vw, 76px)/1 Georgia;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+#pieces button,
+#piece button {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+#filters button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.piece-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 1.5vw;
+  margin: 32px 0;
+}
+.product-shot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #090808;
+}
+#items .product-shot {
+  margin-bottom: 14px;
+}
+#items span {
+  font-size: clamp(16px, 1.35vw, 24px);
+  gap: 4px;
+}
+#items small {
+  color: #666;
+}
+#items button:hover span {
+  text-decoration: underline;
+}
+#piece {
+  width: min(920px, 94%);
+  border: none;
+  padding: 0;
+  background: #0a0909;
+  color: white;
+}
+#piece::backdrop {
+  background: #000b;
+}
+#piece form {
+  text-align: right;
+  padding: 12px 24px;
+}
+.details {
+  grid-template-columns: 1fr 1fr;
+}
+.details > div + div {
+  padding: 9%;
+}
+.details h2 {
+  margin: 24px 0;
+}
+.details p:last-child {
+  margin: 30px 0 0;
+  color: #ccc;
+}
+@media (max-width: 760px) {
+  .drop,
+  .details {
+    grid-template-columns: 1fr;
+  }
+  .drop > div {
+    padding: 36px 5%;
+  }
+  .drop h1 {
+    font-size: 14vw;
+    margin: 24px 0;
+  }
+  .drop h2 {
+    margin-bottom: 24px;
+  }
+  .piece-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 12px;
+  }
+  #items b {
+    display: none;
+  }
+  #pieces {
+    padding: 32px 5%;
+  }
+}
+.quadrant {
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+}
+#collection-picker {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  padding: 8px 20px 8px 0;
+  margin-left: auto;
+}
+#items header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  border-top: 1px solid #ccc;
+  padding-top: 24px;
+}
+#items h3 {
+  font:
+    normal clamp(28px, 3vw, 52px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+#items header p {
+  margin: 0;
+  color: #555;
+}
+#items section:last-child .piece-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#items button {
+  align-self: start;
+}
+#pieces :focus-visible {
+  outline: 2px solid #555;
+}
+@media (max-width: 900px) {
+  .piece-grid,
+  #items section:last-child .piece-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #collection-picker {
+    margin: 0;
+  }
+  .shop-bar h2 {
+    width: 100%;
+  }
+}

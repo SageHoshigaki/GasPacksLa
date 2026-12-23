@@ -1,0 +1,280 @@
+.labels {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 6vw, 110px);
+  background: #101010;
+  color: white;
+  font: 600 12px Arial;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.labels a {
+  padding: 17px 0;
+  border-bottom: 3px solid transparent;
+}
+.labels a:hover,
+.labels [aria-current] {
+  border-color: currentColor;
+}
+.members .brand-header {
+  position: relative;
+  background: #101010;
+  border-bottom: 1px solid #ffffff30;
+}
+body.members {
+  --accent: #b7d1b8;
+  --paper: #101b18;
+  --ink: #fff9ec;
+  color: var(--ink);
+  background: var(--paper);
+}
+.members .labels [aria-current] {
+  color: #d0acff;
+}
+.laf .labels [aria-current] {
+  color: var(--accent);
+}
+.directory {
+  padding: 5% 4%;
+}
+.directory h2 {
+  font: normal clamp(40px, 5vw, 90px)/1 Georgia;
+  letter-spacing: -0.05em;
+  margin-bottom: 3vw;
+}
+.directory > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+}
+.directory a {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: end;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  padding: 7%;
+  color: white;
+  isolation: isolate;
+  background: #111;
+}
+.stage,
+.club {
+  --pos: top;
+  --photo: url(assets/campaigns.jpg);
+  --focus: 85%;
+}
+.club {
+  --pos: bottom;
+  --focus: 78%;
+}
+.fuel {
+  --photo: url(/images/product/gaspacksani.jpg);
+}
+.directory a::before,
+.campaign::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--photo) var(--focus) var(--pos) / auto 200% no-repeat;
+  z-index: -2;
+  transition: transform 0.5s;
+}
+.directory .fuel::before {
+  background: var(--photo) center/cover;
+}
+.directory a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 42%, #000f);
+  z-index: -1;
+}
+.directory a:hover::before {
+  transform: scale(1.04);
+}
+.directory strong {
+  font: italic 900 4vw/1 Arial;
+  letter-spacing: -0.055em;
+}
+.directory .club strong {
+  font: normal 3.75vw/1 Georgia;
+  letter-spacing: -0.06em;
+}
+.directory .stage strong {
+  color: #c0ff00;
+}
+.directory span {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.brand-hero.campaign {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding: 5%;
+  height: 50vw;
+  min-height: 0;
+  max-height: none;
+  background: #050505;
+}
+.campaign::before {
+  background-size: 100% auto;
+  background-position: center var(--pos);
+}
+.campaign h1 {
+  font: italic 1000 9vw/0.88 Arial;
+  letter-spacing: -0.065em;
+  margin: 2vw 0;
+}
+.campaign h1 i {
+  color: var(--accent);
+}
+.members .campaign h1,
+.members .brand-gear h2,
+.members .identity-note h2 {
+  font-family: Georgia;
+  font-weight: 400;
+  font-style: normal;
+}
+.campaign p:not(.eyebrow) {
+  max-width: 35vw;
+  font-size: clamp(16px, 1.5vw, 28px);
+  line-height: 1.4;
+}
+.actions,
+.lineup {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.actions a,
+.lineup a {
+  font-size: 14px;
+  border-bottom: 1px solid;
+  padding: 8px 0;
+}
+.actions a:first-child {
+  background: var(--accent);
+  color: #101010;
+  padding: 12px 18px;
+  border: 0;
+  font-weight: bold;
+}
+.identity-note,
+.brand-gear {
+  padding: 6% 5%;
+}
+.identity-note {
+  background: var(--accent);
+  color: #101010;
+}
+.members .identity-note {
+  background: #d5e0ce;
+  color: #241337;
+  border-top: 5px solid #9c5bea;
+}
+.identity-note h2,
+.brand-gear h2 {
+  font: italic 900 clamp(40px, 5.5vw, 100px)/1 Arial;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.identity-note p:not(.eyebrow) {
+  font-size: clamp(18px, 1.6vw, 28px);
+  max-width: 56ch;
+  margin: 24px 0 0;
+}
+.lineup {
+  margin-top: 24px;
+}
+.brand-gear header,
+.next-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-gear > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 1.5vw;
+  margin-top: 36px;
+}
+.brand-gear a div {
+  aspect-ratio: 1;
+  background-size: 200% 200%;
+  margin-bottom: 14px;
+}
+.brand-gear a:hover,
+.next-label a:hover {
+  text-decoration: underline;
+}
+.next-label {
+  padding: 26px 5%;
+  border-top: 1px solid #ffffff50;
+}
+.members .footer-word {
+  font-size: 11vw;
+}
+@media (max-width: 760px) {
+  .labels {
+    font-size: clamp(9px, 2.6vw, 12px);
+    gap: 4vw;
+    letter-spacing: 0.015em;
+  }
+  .labels a {
+    padding: 14px 0;
+  }
+  .directory {
+    padding: 40px 5%;
+  }
+  .directory > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .directory a {
+    aspect-ratio: 1.35;
+  }
+  .directory strong,
+  .directory .club strong {
+    font-size: 10vw;
+  }
+  .brand-hero.campaign {
+    height: auto;
+    padding: 71vw 5% 36px;
+    align-items: end;
+  }
+  .campaign::before {
+    height: 88vw;
+    background-size: 176% auto;
+    background-position: var(--focus) var(--pos);
+    mask-image: linear-gradient(black 60%, transparent);
+  }
+  .campaign h1 {
+    font-size: 16vw;
+    margin: 18px 0;
+  }
+  .campaign p:not(.eyebrow) {
+    max-width: 95%;
+  }
+  .identity-note,
+  .brand-gear {
+    padding: 48px 5%;
+  }
+  .brand-gear > div {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 12px;
+  }
+  .brand-gear a,
+  .actions a,
+  .next-label {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 14px;
+  }
+}
